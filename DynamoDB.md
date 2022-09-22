@@ -1,4 +1,4 @@
-# DynamoDB
+# DynamoDB Fundamentals
 
 - Usually a single table suffices all the needs for the project. Hence a good idea would be separate tables based on environments, such as `DEV.TABLE_NAME`, `TEST.TABLE_NAME` etc. 
 - Tables names must be unique within a region name.
