@@ -3,6 +3,7 @@
 - Uses consistent Hashing for partitions
 - **IMPORTANT** - Based on storage and Throughput needs increment to partition is automatic, but on scaling down, the partition numbers stay as is, thus distributing CUs equally, which may not be needed
 - **Anti Pattern** - Considering increasing WCUs for a short term to migrate faster is a bad idea, as after migration the partitions continue thus reducing CUs per partition
+- DynamoDB will not reduce partition with scale down request
 
 
 ## Key Design
@@ -22,6 +23,25 @@
 ## Sort & Filter
 - To increase query efficiency design custom sort keys that can include multiple values that would otherwise be scattered across multiple fields. Example instead of leaving country, state, city in three different columns combine these all to one field such as Country#State#City thus making querying possible by using full or partial sort key text
 
-## Limit Fetch
+## Limits
 
-## Error Handling
+| Attribute | Max. Limit | 
+| --- | --- | 
+| Scale down requests | 4 times a day | 
+| Tables per region | 250 tables | 
+| Local Index | 5 | 
+| Global Index | 5 | 
+| Partition key size | 2 KB | 
+| Sort key size | 1 KB | 
+| Item size | 400 KB |
+| Partition size | 10 GB | 
+| Batch Read | Min. (100 items, 16 MB) | 
+| Batch Write (Put/ Delete) | Min. (25 items, 16 MB) | 
+| Data returned in a query/ scan | 1 MB |
+
+- More Info at [AWS Documentation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html)
+
+
+## Item Level Best Practice
+- Item size is inclusive of attribute name, hence find shorter attribute names to keep the item size to small
+- 
