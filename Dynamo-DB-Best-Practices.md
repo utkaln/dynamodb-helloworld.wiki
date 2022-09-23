@@ -44,4 +44,5 @@
 
 ## Item Level Best Practice
 - Item size is inclusive of attribute name, hence find shorter attribute names to keep the item size to small
-- 
+- A good approach to store large data is to store the data in S3 and have the url of S3 object as item in dynamodb
+- Another good approach to handle large data is to break down the content attribute to smaller block of text by designing a partition key to find them using `BatchGet` data. Do not use sort key to split, as this may cause hotspot if the partition key remains the same
