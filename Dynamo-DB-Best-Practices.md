@@ -19,6 +19,10 @@
 - Remember global secondary index creates duplicate data and additional need for allocation of RCU and WCU
 - Max Item size is 400KB hence to reduce the amount returned, use shorter attribute names
 - Separate Hot and Cold data to separate tables to avoid hotspots
+- Eventual consistency is cheaper than strong consistency
+- Choose a region with cheaper pricing
+- Utilize autoscaling feature if the demand is unpredictable
+- Consider reserved capacity for a duration over 1-3 years to account for RCUs and WCUs
 
 ## Sort & Filter
 - To increase query efficiency design custom sort keys that can include multiple values that would otherwise be scattered across multiple fields. Example instead of leaving country, state, city in three different columns combine these all to one field such as Country#State#City thus making querying possible by using full or partial sort key text
