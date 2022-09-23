@@ -42,7 +42,14 @@
 - More Info at [AWS Documentation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html)
 
 
-## Item Level Best Practice
+## Best Practice about Item
 - Item size is inclusive of attribute name, hence find shorter attribute names to keep the item size to small
 - A good approach to store large data is to store the data in S3 and have the url of S3 object as item in dynamodb
 - Another good approach to handle large data is to break down the content attribute to smaller block of text by designing a partition key to find them using `BatchGet` data. Do not use sort key to split, as this may cause hotspot if the partition key remains the same
+
+
+## Best Practice for Index
+- Local secondary index should be usually sparingly since it shares partition with the original data
+- Project fewer attributes as required, do not project all if not needed
+- However, if required attributes are not in the projection, then it would take another RCU to fetch those data
+- A trick to reduce amount of data from local secondary index is removing the value entirely from the most frequent value. For example, if the secondary index is on a field called *status* and possible values are - *open, hold* and *closed*, with *closed* being the most likely status, then instead of storing the value as *closed*, simply remove the value from that field thus leaving less amount of data in that column for faster retrieval of the data
