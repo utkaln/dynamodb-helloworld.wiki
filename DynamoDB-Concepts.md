@@ -32,3 +32,19 @@
 6. Why choosing Partition Key is important ?
   - Partition key determines how data is sharded. All items having same partition key will end up in the same shard. It is important that if higher performance is required from the query, then having data in the same shard is faster. However, keep in mind the limit of 10GB per shard in mind while designing partition key.
 
+7. What are the RCU and WCU limits per partition ?
+  - RCU: 3000 | WCU: 1000 per second per partition
+
+8. Do Throughput (RCU or WCU) dilute with increase in partition ?
+  - No. It was an older concept, but has been addressed since 2018, that Dynamo DB automatically assigns throughput to the partition that requires the most
+
+9. What are the design considerations one should have while considering DDB APIs in the app ?
+  - 3 Broad Cateogries:
+    - **Item based actions**: Operations on Specific Items such as `GetItem`, `PutItem`, `UpdateItem`, `DeleteItem`. **Important** Full Primary Key is required, partial match won't work. Item based actions can be further categorized to two sub-categories. 
+      - Batch Action: Multiple items updated. A single failure does not impact others
+      - Transaction Action: Only one item is updated. Single failure would stop further processing
+    - **Queries**: Operation on a Item collection based on PK and SK
+    - **Scan**: Operation on the whole table
+
+ 
+
