@@ -39,7 +39,7 @@
   - No. It was an older concept, but has been addressed since 2018, that Dynamo DB automatically assigns throughput to the partition that requires the most
 
 9. What are the design considerations one should have while considering DDB APIs in the app ?
-  - 3 Broad Cateogries:
+  - 3 Broad Categories:
     - **Item based actions**: Operations on Specific Items such as `GetItem`, `PutItem`, `UpdateItem`, `DeleteItem`. **Important** Full Primary Key is required, partial match won't work. Item based actions can be further categorized to two sub-categories. 
       - Batch Action: Multiple items updated. A single failure does not impact others
       - Transaction Action: Only one item is updated. Single failure would stop further processing
